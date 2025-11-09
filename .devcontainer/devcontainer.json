@@ -1,0 +1,42 @@
+{
+  "name": "PIR SHEEP Development",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.black-formatter"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.linting.enabled": true,
+        "python.linting.pylintEnabled": false,
+        "python.formatting.provider": "black"
+      }
+    }
+  },
+
+  "postCreateCommand": "pip install -e SHEEP-master/frontend && echo 'Setup complete! To start the SHEEP server, run: cd SHEEP-master && docker-compose up -d sheep-server'",
+
+  "forwardPorts": [34568, 5000],
+  "portsAttributes": {
+    "34568": {
+      "label": "SHEEP Server",
+      "onAutoForward": "notify"
+    },
+    "5000": {
+      "label": "SHEEP Frontend",
+      "onAutoForward": "ignore"
+    }
+  },
+
+  "remoteUser": "vscode"
+}
+
